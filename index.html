@@ -19,3 +19,30 @@
 <body>
   <h1>✅ Teamsタブ表示確認</h1>
 
+  <p><strong>ユーザーID：</strong><span id="userId">取得中...</span></p>
+  <p><strong>会議ID：</strong><span id="meetingId">取得中...</span></p>
+  <p><strong>会議名：</strong><span id="meetingName">取得中...</span></p>
+
+  <script>
+    microsoftTeams.app.initialize().then(() => {
+
+      microsoftTeams.app.getContext().then((context) => {
+        console.log(context);
+
+        document.getElementById("userId").innerText =
+          context.user?.id || "取得不可";
+
+        document.getElementById("meetingId").innerText =
+          context.meeting?.id || "会議外";
+
+        document.getElementById("meetingName").innerText =
+          context.meeting?.subject || "不明";
+      });
+
+    }).catch((error) => {
+      console.error("初期化エラー:", error);
+    });
+  </script>
+
+</body>
+</html>
